@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scooter’s Christmas Pajama Party Countdown</title>
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffe6f0, #ffc1d6);
+      color: #333;
+      padding: 25px 15px;
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* 🔥 VIBRANT GLOWING TITLE */
+    h1 {
+      font-size: 2.2em;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: linear-gradient(45deg, #ff1744, #d500f9, #00e5ff, #00c853);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 1.6s infinite alternate;
+      line-height: 1.3em;
+      margin-bottom: 20px;
+    }
+
+    @keyframes glow {
+      0%   { text-shadow: 0 0 8px #ff1744, 0 0 15px #ff4081; }
+      50%  { text-shadow: 0 0 18px #d500f9, 0 0 30px #00e5ff; }
+      100% { text-shadow: 0 0 10px #00c853, 0 0 20px #69f0ae; }
+    }
+
+    /* Event Details */
+    .details {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #880e4f;
+    }
+
+    /* Countdown */
+    #countdown {
+      font-size: 2.6em;
+      margin: 20px 0;
+      font-weight: bold;
+      color: #d50000;
+      animation: pulse 1.2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { text-shadow: 0 0 6px #d50000; }
+      50% { text-shadow: 0 0 20px #ff1744; }
+      100% { text-shadow: 0 0 6px #d50000; }
+    }
+
+    /* ❄️ Snowflakes */
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: white;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fall;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0.4; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 🌈 VIBRANT TITLE -->
+  <h1>
+    Scooter’s Christmas Pajama Party<br>
+    Live from Brownwood Paddock Square<br>
+    The Villages, Florida
+  </h1>
+
+  <!-- 🎄 EVENT DETAILS -->
+  <div class="details">🎥 Live Stream at 3 PM EST</div>
+  <div class="details">🎉 Event: 4 PM – 9 PM</div>
+  <div class="details">📸 Free Photo Booth • ☕ Hot Cocoa • 🍪 Snacks</div>
+
+  <!-- ⏳ COUNTDOWN -->
+  <div id="countdown"></div>
+
+  <script>
+    // Countdown to the livestream at 3 PM EST
+    const eventDate = new Date("December 20, 2025 15:00:00 EST").getTime();
+    const countdownElement = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance < 0) {
+        countdownElement.innerHTML = "🎉 WE ARE LIVE! 🎉";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ❄️ Create snowflakes
+    const snowflakes = 45;
+    for (let i = 0; i < snowflakes; i++) {
+      const snow = document.createElement("div");
+      snow.classList.add("snowflake");
+      snow.innerHTML = "❄";
+      snow.style.left = Math.random() * window.innerWidth + "px";
+      snow.style.fontSize = 10 + Math.random() * 30 + "px";
+      snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+      snow.style.opacity = Math.random();
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
